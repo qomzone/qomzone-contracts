@@ -1,0 +1,48 @@
+{
+  "network": "QOM Chain",
+  "chainId": 33303,
+  "nativeCurrency": {
+    "symbol": "QOMX",
+    "decimals": 18
+  },
+  "rpcUrl": "https://rpc.qomx.io",
+  "explorerUrl": "https://scan.qomx.io",
+  "contracts": {
+    "QomNameRegistry": {
+      "address": "0xDD00d301083Dd1C028Dfe2300633a7d3f1C61A8A",
+      "explorer": "https://scan.qomx.io/address/0xDD00d301083Dd1C028Dfe2300633a7d3f1C61A8A",
+      "description": "Canonical ERC-721 .qom name registry",
+      "source": "contracts/QomNameRegistry.sol",
+      "abi": "abi/QomNameRegistry.json"
+    },
+    "QomMarketplace": {
+      "address": "0xd8561406FB8Ce30bfA9eEeF20408Bda3e059CfB1",
+      "explorer": "https://scan.qomx.io/address/0xd8561406FB8Ce30bfA9eEeF20408Bda3e059CfB1",
+      "description": "NFT marketplace",
+      "source": "contracts/QomMarketplace.sol",
+      "abi": "abi/QomMarketplace.json"
+    },
+    "QomCollectionFactory": {
+      "address": "0x61edC4cd48dd218BC0A729a2c09469E77214c1E9",
+      "explorer": "https://scan.qomx.io/address/0x61edC4cd48dd218BC0A729a2c09469E77214c1E9",
+      "description": "NFT collection factory",
+      "source": "contracts/QomCollectionFactory.sol",
+      "abi": "abi/QomCollectionFactory.json"
+    },
+    "QomNFTCollectionUpgradeable": {
+      "address": "0x2c9D8380bb8064ACB076857cDe7Ca966cA8bD915",
+      "explorer": "https://scan.qomx.io/address/0x2c9D8380bb8064ACB076857cDe7Ca966cA8bD915",
+      "description": "UUPS implementation for upgradeable NFT collections",
+      "source": "contracts/QomNFTCollectionUpgradeable.sol",
+      "abi": "abi/QomNFTCollectionUpgradeable.json"
+    }
+  },
+  "treasury": {
+    "name": "QOMZONE TREASURY VAULT",
+    "address": "0x60a23C00c41CB13d8d7816BaBAe0dF4f9A3D65d2",
+    "explorer": "https://scan.qomx.io/address/0x60a23C00c41CB13d8d7816BaBAe0dF4f9A3D65d2",
+    "type": "2-of-3 multisig",
+    "threshold": 2,
+    "signers": 3
+  }
+}
