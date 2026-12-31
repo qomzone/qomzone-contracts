@@ -45,21 +45,33 @@ The marketplace fee and any creator royalty are deducted from the sale price. Th
 
 ### .qom registration prices
 
-| Name length (without `.qom`) | Price |
-| --- | --- |
-| 1 character | 900,000 QOMX |
-| 2 characters | 700,000 QOMX |
-| 3 characters | 370,000 QOMX |
-| 4 characters | 100,000 QOMX |
-| 5–30 characters | 15,000 QOMX |
+| Name length (without `.qom`) | Price since December 31, 2026 | Previous price |
+| --- | --- | --- |
+| 1 character | 400,000 QOMX | 900,000 QOMX |
+| 2 characters | 200,000 QOMX | 700,000 QOMX |
+| 3 characters | 80,000 QOMX | 370,000 QOMX |
+| 4 characters | 20,000 QOMX | 100,000 QOMX |
+| 5–30 characters | 4,000 QOMX | 15,000 QOMX |
 
-These are the current on-chain prices. The registry owner can change them. Call `getPrice(label)` on QomNameRegistry before registering. The initial values in the Solidity source differ for 5–30 character names because that price was changed on-chain after deployment.
+These are the current on-chain prices for new registrations. Existing names are not affected. The registry owner can change prices with `setPrices`. Call `getPrice(label)` on QomNameRegistry before registering. The initial values in the Solidity source differ because the prices were changed on-chain after deployment.
+
+## Resolve API, SDK and public profiles
+
+| Resource | Link |
+| --- | --- |
+| Resolve API (read-only, no API key, open CORS) | [`https://qomzone.com/api/resolve`](https://qomzone.com/api/resolve?name=qomhub.qom) |
+| JavaScript SDK | [`https://qomzone.com/sdk/qom-resolve.js`](https://qomzone.com/sdk/qom-resolve.js) |
+| API and SDK reference | [docs/resolve-api.md](docs/resolve-api.md) and [qomzone.com/guide#developers](https://qomzone.com/guide#developers) |
+| Name page, with payments to a name | `https://qomzone.com/<name>.qom`, for example [qomhub.qom](https://qomzone.com/qomhub.qom) |
+| Public wallet profile | `https://qomzone.com/profile/<0x address>` |
 
 ## Repository contents
 
 - [`contracts/`](contracts/) — Solidity sources, identical to the verified sources on scan.qomx.io. `QomNFTCollection.sol` (immutable collections) and `interfaces/IQomCollectionConfig.sol` are included because QomCollectionFactory depends on them.
 - [`abi/`](abi/) — JSON ABI for each of the four Qomzone contracts listed above.
 - [`deployments/mainnet.json`](deployments/mainnet.json) — network details and mainnet addresses.
+- [docs/resolve-api.md](docs/resolve-api.md) — the public resolve API and JavaScript SDK.
+- [CHANGELOG.md](CHANGELOG.md) — changes over time.
 - [`docs/qom-names.md`](docs/qom-names.md) — .qom integration guide with ethers.js v6 and viem examples.
 
 ## Compiler and dependencies
