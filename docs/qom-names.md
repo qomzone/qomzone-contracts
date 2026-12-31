@@ -35,6 +35,24 @@ label = reverseResolve(account)
 valid = label != "" && resolve(label) == account
 ```
 
+## Registration prices
+
+Since December 31, 2026, new registrations cost:
+
+| Name length (without `.qom`) | Price | Previous price |
+| --- | --- | --- |
+| 1 character | 400,000 QOMX | 900,000 QOMX |
+| 2 characters | 200,000 QOMX | 700,000 QOMX |
+| 3 characters | 80,000 QOMX | 370,000 QOMX |
+| 4 characters | 20,000 QOMX | 100,000 QOMX |
+| 5–30 characters | 4,000 QOMX | 15,000 QOMX |
+
+Prices were updated on the existing registry with `setPrices(uint256 p1, uint256 p2, uint256 p3, uint256 p4, uint256 p5Plus)`, which only the registry owner can call. Values are in wei. Always read `getPrice(label)` before registering, because the owner can change prices again. Existing names are not affected.
+
+## Web API and public pages
+
+For a simple HTTP lookup, use the [resolve API and JavaScript SDK](resolve-api.md). Every registered name has a page at `https://qomzone.com/<name>.qom`, where visitors can send QOMX or Q to the current owner. Every wallet has a public profile at `https://qomzone.com/profile/<0x address>`.
+
 ## ethers.js v6
 
 Install with `npm install ethers@6`. The read functions call the RPC and do not require a wallet. Writing requires the user's connected wallet.
